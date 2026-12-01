@@ -83,5 +83,9 @@ class SerielistanViewModel : ViewModel() {
             serier = uiState.serier.filter { it.id != id }
         )
     }
+
+    fun getSerieById(id: Int): TvSerie? {
+        return uiState.serier.find { it.id == id }
+    }
 }
 

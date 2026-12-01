@@ -84,7 +84,17 @@ data class TvSerie(
     val ar: Int,
     val genre: String,
     val sedd: Boolean = false,
-    val bild: Int? = null
+    val bild: Int? = null,
+    val beskrivning: String = "",
+    val streamingTjanster: List<String> = emptyList(),
+    val relateratInnehall: List<RelateratInnehall> = emptyList()
+)
+
+data class RelateratInnehall(
+    val titel: String,
+    val typ: String,
+    val ar: Int,
+    val infoUrl: String? = null
 )
 
 /*
@@ -93,43 +103,170 @@ data class TvSerie(
  * Contains the TV series displayed when the app starts.
  * Each series is assigned a unique ID and an image resource.
  */
+
 val startSerier = listOf(
-    TvSerie(1,
-        "Downton Abbey",
-        2010,
-        "Historiskt drama, romantik",
-        bild = R.drawable.downton_abbey),
-    TvSerie(2,
-        "Grey's Anatomy",
-        2005,
-        "Sjukhusdrama, romantik",
-        bild = R.drawable.grays_anatomy),
-    TvSerie(3,
-        "The Big Bang Theory",
-        2007,
-        "Komedi, sitcom",
-        bild = R.drawable.the_big_bang_theory),
-    TvSerie(4,
-        "The Wheel of Time",
-        2021,
-        "Fantasy, äventyr, drama",
-        bild = R.drawable.the_wheel_of_time),
-    TvSerie(5,
-        "Gilmore Girls",
-        2000,
-        "Komedi, drama",
-        bild = R.drawable.gilmore_girls),
-    TvSerie(6,
-        "A Discovery of Witches",
-        2018,
-        "Fantasy, romantik, drama",
-        bild = R.drawable.a_discovery_of_witches),
-    TvSerie(7,
-        "Stargate SG-1",
-        1997,
-        "Science fiction, action, äventyr",
-        bild = R.drawable.stargate_sg1)
+    TvSerie(
+        id = 1,
+        titel = "Downton Abbey",
+        ar = 2010,
+        genre = "Historiskt drama, romantik",
+        bild = R.drawable.downton_abbey,
+        beskrivning = "Vi följer familjen Crawley och deras tjänstefolk på godset Downton Abbey i England under en tid av stora samhällsförändringar.",
+        streamingTjanster = listOf(
+            "Netflix",
+            "Disney+",
+            "Viaplay",
+            "TV4 Play",
+            "SkyShowtime"
+        ),
+        relateratInnehall = listOf(
+            RelateratInnehall(
+                titel = "Downton Abbey",
+                typ = "Film",
+                ar = 2019,
+                infoUrl = "[https://www.imdb.com/title/tt6398184/](https://www.imdb.com/title/tt6398184/)"
+            ),
+            RelateratInnehall(
+                titel = "Downton Abbey: A New Era",
+                typ = "Film",
+                ar = 2022,
+                infoUrl = "https://www.imdb.com/title/tt11703710/?ref_=fn_t_1"
+            ),
+            RelateratInnehall(
+                titel = "Downton Abbey: The Grand Finale",
+                typ = "Film",
+                ar = 2025,
+                infoUrl = "https://www.imdb.com/title/tt31888477/?ref_=fn_t_1"
+            )
+        )
+    ),
+
+    TvSerie(
+        id = 2,
+        titel = "Grey's Anatomy",
+        ar = 2005,
+        genre = "Sjukhusdrama, romantik",
+        bild = R.drawable.grays_anatomy,
+        beskrivning = "Vi följer Meredith Grey och hennes kollegor genom deras liv som läkare, där komplicerade relationer och dramatiska medicinska situationer avlöser varandra.",
+        streamingTjanster = listOf(
+            "Disney+"
+        ),
+        relateratInnehall = listOf(
+            RelateratInnehall(
+                titel = "Private Practice",
+                typ = "Spinoff-serie",
+                ar = 2007
+            ),
+            RelateratInnehall(
+                titel = "Station 19",
+                typ = "Spinoff-serie",
+                ar = 2018
+            )
+        )
+    ),
+
+    TvSerie(
+        id = 3,
+        titel = "The Big Bang Theory",
+        ar = 2007,
+        genre = "Komedi, sitcom",
+        bild = R.drawable.the_big_bang_theory,
+        beskrivning = "Ett gäng nördiga forskare får sina liv förändrade när den sociala och utåtriktade Penny flyttar in som granne. En komedi om vänskap, kärlek och vetenskap.",
+        streamingTjanster = listOf(
+            "HBO Max"
+        ),
+        relateratInnehall = listOf(
+            RelateratInnehall(
+                titel = "Young Sheldon",
+                typ = "Spinoff-serie",
+                ar = 2017
+            )
+        )
+    ),
+
+    TvSerie(
+        id = 4,
+        titel = "The Wheel of Time",
+        ar = 2021,
+        genre = "Fantasy, äventyr, drama",
+        bild = R.drawable.the_wheel_of_time,
+        beskrivning = "Fem unga människor dras in i en uråldrig profetia när en mäktig kvinna anländer till deras by. De ställs inför en kamp mellan ljus och mörker.",
+        streamingTjanster = listOf(
+            "Prime Video"
+        )
+    ),
+
+    TvSerie(
+        id = 5,
+        titel = "Gilmore Girls",
+        ar = 2000,
+        genre = "Komedi, drama",
+        bild = R.drawable.gilmore_girls,
+        beskrivning = "I den charmiga småstaden Stars Hollow följer vi mamma Lorelai och dottern Rory, deras nära relation, kärleksliv, vänskap och vardagliga äventyr.",
+        streamingTjanster = listOf(
+            "Netflix",
+            "Disney+",
+            "Prime Video"
+        ),
+        relateratInnehall = listOf(
+            RelateratInnehall(
+                titel = "Gilmore Girls: A Year in the Life",
+                typ = "Fortsättningsserie",
+                ar = 2016
+            )
+        )
+    ),
+
+    TvSerie(
+        id = 6,
+        titel = "A Discovery of Witches",
+        ar = 2018,
+        genre = "Fantasy, romantik, drama",
+        bild = R.drawable.a_discovery_of_witches,
+        beskrivning = "Historikern och häxan Diana Bishop hittar ett mystiskt manuskript i Oxford. Upptäckten drar in henne i en värld av häxor, vampyrer och förbjuden kärlek.",
+        streamingTjanster = listOf(
+            "SkyShowtime"
+        )
+    ),
+
+    TvSerie(
+        id = 7,
+        titel = "Stargate SG-1",
+        ar = 1997,
+        genre = "Science fiction, action, äventyr",
+        bild = R.drawable.stargate_sg1,
+        beskrivning = "Ett militärt specialteam utforskar galaxen genom ett nätverk av stjärnportar. De möter främmande civilisationer och kämpar mot hot från andra världar.",
+        streamingTjanster = listOf(
+            "Netflix",
+            "MGM+ via Prime Video"
+        ),
+        relateratInnehall = listOf(
+            RelateratInnehall(
+                titel = "The Ark of Truth",
+                typ = "Film",
+                ar = 2008,
+                infoUrl = "https://www.imdb.com/title/tt0942903/"
+            ),
+            RelateratInnehall(
+                titel = "Continuum",
+                typ = "Film",
+                ar = 2008,
+                infoUrl = "https://www.imdb.com/title/tt0929629/"
+            ),
+            RelateratInnehall(
+                titel = "Stargate Atlantis",
+                typ = "Spinoff-serie",
+                ar = 2004
+            ),
+            RelateratInnehall(
+                titel = "Stargate Universe",
+                typ = "Spinoff-serie",
+                ar = 2009
+            )
+        )
+    )
 )
+
 
 /*
  * MAIN SCREEN
