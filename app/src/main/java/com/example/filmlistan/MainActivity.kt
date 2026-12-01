@@ -65,7 +65,7 @@ class MainActivity : ComponentActivity() {
         // Sets up the Jetpack Compose UI using the app's theme.
         setContent {
             FilmlistanTheme {
-                SerielistanScreen()
+                AppNav()
             }
         }
     }
@@ -140,7 +140,9 @@ val startSerier = listOf(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SerielistanScreen(viewModel: SerielistanViewModel = viewModel()
+fun SerielistanScreen(
+    viewModel: SerielistanViewModel,
+    onSerieClick: (Int) -> Unit
 ) {
     // Reads the current state managed by the ViewModel.
     val uiState = viewModel.uiState
@@ -233,9 +235,11 @@ fun SerielistanScreen(viewModel: SerielistanViewModel = viewModel()
                     )
                 }
                 items(attSe, key = { it.id }) { film ->
-                    SerieKort(tvSerie = film,
+                    SerieKort(
+                        tvSerie = film,
                         onToggle = { viewModel.toggleSeen(film.id) },
-                        onRemove = { viewModel.removeSerie(film.id) }
+                        onRemove = { viewModel.removeSerie(film.id) },
+                        onSerieClick = { onSerieClick(film.id) }
                     )
                 }
 
@@ -251,7 +255,8 @@ fun SerielistanScreen(viewModel: SerielistanViewModel = viewModel()
                     SerieKort(
                         tvSerie = film,
                         onToggle = { viewModel.toggleSeen(film.id) },
-                        onRemove = { viewModel.removeSerie(film.id) }
+                        onRemove = { viewModel.removeSerie(film.id) },
+                        onSerieClick = { onSerieClick(film.id) }
                     )
                 }
             }
@@ -271,9 +276,11 @@ fun SerieKort(
     tvSerie: TvSerie,
     onToggle: () -> Unit,
     onRemove: () -> Unit,
+    onSerieClick: () -> Unit,
     modifier: Modifier = Modifier,
 )  {
     Card(
+        onClick = onSerieClick,
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
             containerColor = CinemaCard
@@ -368,7 +375,7 @@ fun SerieKort(
  *
  * Allows the screen to be previewed in Android Studio's
  * design editor.
- */
+
     @Preview(showBackground = true)
     @Composable
     fun SerielistanScreenPreview() {
@@ -376,5 +383,5 @@ fun SerieKort(
             SerielistanScreen(viewModel = viewModel())
         }
     }
-
+*/
 
